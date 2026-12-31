@@ -1,0 +1,23 @@
+# Dois serviços gratuitos no Render: a interface (site) e o servidor das mesas.
+services:
+  - type: web
+    name: domino-servidor
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:server
+    startCommand: npm start
+    healthCheckPath: /saude
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+  - type: web
+    name: domino
+    runtime: static
+    buildCommand: npm install && npm run build:web
+    staticPublishPath: ./dist/web
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      # O endereço do servidor, por exemplo https://domino-servidor.onrender.com
+      - key: SERVER_URL
+        sync: false

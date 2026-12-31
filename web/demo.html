@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominó</title>
+<meta name="claude:search" content="Demonstração do jogo Dominó, em português. À esquerda fica a mesa, que no jogo de verdade vai para a TV; à direita, o celular de cada jogador com as próprias peças. Dá para jogar contra bots, no modo normal ou em pontos de 5, em duplas ou individual. Visual de mesa de lata amarela com personagens desenhados. Também chamado de dominoes.">
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: #0b3a47; color: #fbf6ea; font: 500 15px/1.4 system-ui, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 14px; padding: 14px; }
+section { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.tv iframe { width: 100%; flex: 1; min-height: 0; }
+iframe { border: 0; border-radius: 14px; background: #0f4a5a; }
+#cels { flex: 1; position: relative; min-height: 0; border: 8px solid #06222a; border-radius: 26px; overflow: hidden; background: #0f4a5a; }
+#cels iframe { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; visibility: hidden; }
+#cels .fica { visibility: visible; }
+#espera { display: grid; place-content: center; height: 100%; padding: 26px; margin: 0; text-align: center; font-size: 17px; }
+#espera[hidden], [hidden] { display: none !important; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; min-height: 40px; } #abas { display: contents; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: 9px; padding: 9px 12px; background: #17647a; color: #fbf6ea; cursor: pointer; }
+button[aria-pressed="true"] { background: #f6b71e; color: #201a17; } #mais { background: none; box-shadow: inset 0 0 0 2px #5f98a6; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 820px) { body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(520px, 1fr); height: auto; min-height: 100%; padding: 8px; gap: 8px; } .tv iframe { flex: none; aspect-ratio: 16/10; } #cels { min-height: 640px; border-width: 5px; } }
+</style>
+</head>
+<body>
+<section class="tv"><iframe title="Mesa, que fica na TV" src="jogo.html" allow="autoplay"></iframe></section>
+<section><nav aria-label="Celulares"><span id="abas"></span><button type="button" id="mais" hidden>Mais um celular</button></nav>
+<div id="cels"><p id="espera">Abra a mesa na tela ao lado. O celular do jogador aparece aqui.</p></div></section>
+<script>/*CODIGO*/</script>
+</body>
+</html>
