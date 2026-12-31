@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominó</title>
+<meta name="description" content="Dominó para até 4 pessoas: a mesa fica na TV e as peças, no celular de cada um.">
+<meta name="theme-color" content="#0f4a5a">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<style>
+#carregando { position: fixed; inset: 0; z-index: 90; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 20px; background: #0f4a5a; color: #fbf6ea; font: 500 1.05rem/1.4 "DM Sans", Arial, sans-serif; text-align: center; }
+#carregando[hidden], #cgErro[hidden], #cgVai[hidden] { display: none; }
+#carregando p { margin: 0; } .cgNome { font: 400 clamp(3rem, 12vw, 5.5rem)/1 Anton, Impact, sans-serif; letter-spacing: .02em; }
+.cgCena { width: min(420px, 82vw); margin-top: 34px; } .cgCena svg { width: 100%; display: block; overflow: visible; }
+.cgCena .pc { animation: roda 2.8s ease-in-out infinite; transform-origin: 200px 118px; } .cgCena .pc:nth-child(2n) { animation-duration: 3.4s; animation-direction: reverse; } .cgCena .pc:nth-child(3n) { animation-duration: 2.3s; }
+.cgCena .m1 { animation: maoA 1.4s ease-in-out infinite; } .cgCena .m2 { animation: maoB 1.4s ease-in-out infinite; }
+@keyframes roda { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(26deg); } }
+@keyframes maoA { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(46px, -16px) rotate(16deg); } }
+@keyframes maoB { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-46px, 14px) rotate(-16deg); } }
+.cgFila { display: flex; align-items: flex-end; gap: 9px; height: 54px; } .cgFila b { width: 11px; height: 38px; border-radius: 3px; background: #fbf6ea; transform-origin: 100% 100%; transition: transform .3s cubic-bezier(.5, 0, 1, .6); } .cgFila b.caiu { transform: rotate(62deg); }
+.cgFila svg { width: 46px; margin-left: 10px; transition: transform .3s; transform-origin: 50% 100%; } .cgFila.fim svg { transform: rotate(9deg); }
+#carregando button { font: 800 1.15rem "DM Sans", Arial, sans-serif; border: 0; border-radius: 12px; padding: 14px 30px; margin: 4px; background: #d6341f; color: #fff; cursor: pointer; } #carregando button + button { background: #fbf6ea; color: #201a17; }
+@media (prefers-reduced-motion: reduce) { .cgCena * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="carregando" role="status">
+  <p class="cgNome">Dominó</p>
+  <div class="cgCena" aria-hidden="true"><svg viewBox="0 0 400 230">
+    <ellipse cx="200" cy="130" rx="190" ry="92" fill="#c98a08"/><ellipse cx="200" cy="120" rx="190" ry="92" fill="#f6b71e"/>
+    <g id="cgPecas"></g>
+    <g class="m1"><path d="M20 236Q36 176 84 156" stroke="#2f6f5e" stroke-width="42" fill="none" stroke-linecap="round"/><path d="M78 160q22 -26 48 -16q14 8 2 22q-20 18 -42 14z" fill="#6d4129"/></g>
+    <g class="m2"><path d="M384 10Q360 50 318 76" stroke="#f2b705" stroke-width="42" fill="none" stroke-linecap="round"/><path d="M324 72q-22 24 -48 14q-14 -8 -2 -20q20 -18 42 -14z" fill="#f6d3bd"/></g>
+  </svg></div>
+  <div class="cgFila" id="cgFila" aria-hidden="true"></div>
+  <p id="cgTexto">Embaralhando as peças...</p><p id="cgDica"></p>
+  <button type="button" id="cgVai" hidden>Começar</button>
+  <div id="cgErro" hidden><button type="button" onclick="location.reload()">Tentar de novo</button><button type="button" onclick="location.href='https://enosgomes.github.io/tito-games/'">Mais jogos no Tito Games</button></div>
+</div>
+<noscript>O jogo precisa do JavaScript ligado no navegador.</noscript>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, cheio = 0, N = 12, fila = $("cgFila"), s = "";
+  for (var i = 0; i < N; i++) s += "<b></b>";
+  fila.innerHTML = s + '<svg viewBox="0 0 46 44"><path d="M6 12h26v14a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12z" fill="#fff"/><path d="M32 16h4a5 5 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="4"/><path d="M8 14h22v4h-22z" fill="#4a2a16"/><path d="M0 40h40" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+  var p = "";
+  [[120, 90, 20], [165, 120, 80], [215, 80, -30], [250, 130, 15], [150, 150, -55], [200, 165, 40], [285, 105, 70], [95, 125, -10], [235, 172, 95]].forEach(function (q, k) {
+    p += '<g class="pc"><g transform="translate(' + q[0] + " " + q[1] + ") rotate(" + q[2] + ')"><rect x="-13" y="-26" width="26" height="52" rx="4" fill="' + (k === 3 ? "#fffdf6" : "#1e5b78") + '" stroke="#12384a" stroke-width="2"/>' + (k === 3 ? '<path d="M-9 0h18" stroke="#b9ae98" stroke-width="2"/><g fill="#201a17">' + [[-6, -19], [6, -19], [-6, -13], [6, -13], [-6, -7], [6, -7], [-6, 7], [6, 7], [-6, 13], [6, 13], [-6, 19], [6, 19]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="2.3"/>'; }).join("") + "</g>" : '<path d="M0 -12l7 12l-7 12l-7 -12z" fill="none" stroke="#8fc3d6" stroke-width="2"/>') + "</g></g>";
+  });
+  $("cgPecas").innerHTML = p;
+  var dicas = ["Camburão é a peça com os dois lados iguais.", "Livre-se das peças pesadas antes que o jogo feche.", "Guarde números variados na mão.", "Quem passa a vez conta que não tem aquele número.", "Em dupla, preste atenção no que o parceiro joga.", "No modo de 5, camburão na ponta conta os dois lados.", "Se o jogo fechar, ganha quem tem menos pontos na mão.", "Dá para ordenar as peças no botão ao lado delas."];
+  $("cgDica").textContent = dicas[Math.floor(Math.random() * dicas.length)];
+  window.carregando = {
+    passo: function (v) { cheio = Math.max(cheio, v); for (var i = 0; i < N; i++) if ((i + 1) / N <= cheio + .001) fila.children[i].className = "caiu"; if (cheio >= 1) fila.className = "cgFila fim"; },
+    pronto: function (botao, fim) {
+      this.passo(1);
+      setTimeout(function () {
+        if (!botao) { $("carregando").hidden = true; return fim(); }
+        $("cgTexto").textContent = "Mesa posta.";
+        var b = $("cgVai"); b.hidden = false; b.focus();
+        b.onclick = function () { $("carregando").hidden = true; fim(); };
+      }, 420);
+    },
+    erro: function () { $("cgTexto").textContent = "O jogo não abriu. Confira a internet e tente de novo."; $("cgErro").hidden = false; }
+  };
+  window.carregando.passo(.2);
+})();
+</script>
+<script defer src="app.js" onerror="window.carregando.erro()"></script>
+<script async src="https://enosgomes.github.io/tito-games/js/versao.js"></script>
+</body>
+</html>

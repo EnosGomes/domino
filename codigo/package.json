@@ -1,0 +1,15 @@
+{
+  "name": "domino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dominó para até 4 pessoas: a mesa fica na TV e as peças, no celular de cada um. Roda no GitHub Pages, sem servidor.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:demo": "node scripts/build.mjs demo",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "esbuild": "0.28.2", "react": "19.2.8", "react-dom": "19.2.8" },
+  "devDependencies": { "@types/node": "26.6.3", "typescript": "6.0.3" }
+}
